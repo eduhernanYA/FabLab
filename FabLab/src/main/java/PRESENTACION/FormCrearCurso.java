@@ -123,10 +123,12 @@ public class FormCrearCurso extends javax.swing.JFrame {
         cmbLaboratorio.addActionListener(this::cmbLaboratorioActionPerformed);
 
         cmbInstructor.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "<NO SELECCIONADO>" }));
+        cmbInstructor.addActionListener(this::cmbInstructorActionPerformed);
 
         txtCupoMax.addActionListener(this::txtCupoMaxActionPerformed);
 
         cmbPoblacionObj.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "<NO SELECCIONADO>" }));
+        cmbPoblacionObj.addActionListener(this::cmbPoblacionObjActionPerformed);
 
         cmdTerminar.setText("TERMINAR");
         cmdTerminar.addActionListener(this::cmdTerminarActionPerformed);
@@ -229,11 +231,12 @@ public class FormCrearCurso extends javax.swing.JFrame {
                 .addGap(36, 36, 36)
                 .addComponent(jLabel1)
                 .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel2)
-                    .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtCodigo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(jLabel2)
+                        .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(txtCodigo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(9, 9, 9)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel6)
@@ -417,6 +420,14 @@ public class FormCrearCurso extends javax.swing.JFrame {
     private void txtEntidadSolicitanteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtEntidadSolicitanteActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtEntidadSolicitanteActionPerformed
+
+    private void cmbPoblacionObjActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbPoblacionObjActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cmbPoblacionObjActionPerformed
+
+    private void cmbInstructorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbInstructorActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cmbInstructorActionPerformed
 
     private void limpiarCmbLab() {
         this.cmbLaboratorio.removeAllItems();

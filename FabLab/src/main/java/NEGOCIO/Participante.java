@@ -20,8 +20,8 @@ public class Participante extends Persona {
         this.nombreEntidad = nombreEntidad;
     }
     
-    public Participante(String identificacion, String nombre, String correo, String telefono, String vinculacion, String tipoPoblacion, String entidadProcedencia) {
-        super(identificacion, nombre, correo, telefono, vinculacion, tipoPoblacion, entidadProcedencia);
+    public Participante(String identificacion, String nombre, String correo, String telefono, String vinculacion, String rol, String tipo, String entidadProcedencia) {
+        super(identificacion, nombre, correo, telefono, vinculacion, rol, entidadProcedencia);
+        this.tipo = tipo;
     }
-    
 }

@@ -236,6 +236,36 @@ public class FabLab {
         this.myLaboratorio[4].agregarRecursos(this.myInventario.get(14));
     }
      */
+    public String listarTodosLaboratorios() {
+        String cad = "";
+        for (Laboratorio l : this.myLaboratorio) {
+            cad += l.getCodigo() + " - " + l.getTipo() + "/";
+        }
+        return cad;
+    }
+
+    public String listarRecursosLaboratorio(String laboratorio) {
+        String codigo = laboratorio.split(" - ")[0];
+        Laboratorio lab = this.buscarLaboratorio(codigo);
+        String cad = "********** RECURSOS DEL LABORATORIO **********\n\n";
+        for (RecursoTecnologico r : lab.getMyRecursos()) {
+            cad += this.textoRecurso(r) + "\n";
+        }
+        cad += "\n********** RECURSOS DEL INVENTARIO FABLAB NO ASIGNADOS AL LABORATORIO **********\n\n";
+        for (RecursoTecnologico r : this.myInventario) {
+            if (!lab.getMyRecursos().contains(r)) {
+                cad += this.textoRecurso(r) + "\n";
+            }
+        }
+        return cad;
+    }
+
+    private String textoRecurso(RecursoTecnologico r) {
+        return "CODIGO: " + r.getIdentificacion() + "   NOMBRE RECURSO: " + r.getDescripcion()
+                + "   TIPO: " + r.getTipoRecurso() + "   CANTIDAD: " + r.getCantidad()
+                + "   PRECIO: " + (int) r.getValorUnitario();
+    }
+
     public String listarRecursos() {
         String cad = "";
         for (RecursoTecnologico r : this.myInventario) {
@@ -344,12 +374,70 @@ public class FabLab {
 
         return cad;
     }
+    
+    public String crearParticipante(boolean poseeEntidad, String tipo, String publica, String nombreEntidad, String identificacion,
+           String nombre, String correo, String telefono, String vinculacion, String rol, String entidadProcedencia){
+        
+        boolean esPublica = publica.equals("Pública");
+        if(poseeEntidad){
+        nombreEntidad = nombreEntidad.trim();
+        }
+        identificacion = identificacion.trim();
+        nombre = nombre.trim();
+        correo = correo.trim();
+        telefono = telefono.trim();
+        vinculacion = vinculacion.trim();
+        rol = rol.trim();
+        entidadProcedencia = entidadProcedencia.trim();
+        tipo = tipo.trim();
+        
+        if(identificacion.isBlank() || nombre.isBlank() || correo.isBlank() || telefono.isBlank() || vinculacion.isBlank()
+                || rol.isBlank() || entidadProcedencia.isBlank()){
+            return "Hacen falta datos por rellenar";
+        }
+        if(poseeEntidad){
+            if(nombreEntidad.isBlank() || !publica.equals("Pública") && !publica.equals("Privada")){
+                return "Debe llenar los datos de la entidad";
+            }
+        }
+        if(rol.equalsIgnoreCase("Instructor")){
+            return "No puede registrarse con el rol instructor";
+        }
+        if(!tipo.equals("General") && !tipo.equals("Vulnerable") && !tipo.equals("Empresarial")){
+               return "Debe seleccionar un tipo";
+           }
+        if(this.buscarPersona(identificacion) != null){
+            return "Esta cedula ya se encuentra asignada a otro participante";
+        }
+        if(poseeEntidad){
+            Participante nuevo = new Participante(tipo, esPublica, nombreEntidad, identificacion, nombre, correo, telefono, vinculacion,
+                    rol, entidadProcedencia);
+            this.myPersonas.add(nuevo);
+        }
+        else{
+            Participante nuevo = new Participante(identificacion, nombre, correo, telefono, vinculacion, rol, tipo, entidadProcedencia);
+            this.myPersonas.add(nuevo);
+        }
+        return "Su participante ha sido creado exitosamente";
+        
+    }
 
     private boolean verificarCapacidadMaxima(int capacidadMax, Laboratorio myL) {
         if (myL.getCapacidadMaxima() >= capacidadMax) {
             return true;
         }
         return false;
+    }
+
+    public String listarCurso() {
+        String cad = "";
+        for (Curso c : this.myCursos) {
+            if (c != null) {
+                cad += c.toString() + "\n";
+
+            }
+        }
+        return cad;
     }
 
 }

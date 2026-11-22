@@ -22,6 +22,8 @@ public class FormPrincipal extends javax.swing.JFrame {
         jButton5 = new javax.swing.JButton();
         jButton6 = new javax.swing.JButton();
         cmdInventario = new javax.swing.JToggleButton();
+        cmdListarCurso = new javax.swing.JToggleButton();
+        cmdSustentacion = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -84,6 +86,21 @@ public class FormPrincipal extends javax.swing.JFrame {
             }
         });
 
+        cmdListarCurso.setText("Listar cursos");
+        cmdListarCurso.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmdListarCursoActionPerformed(evt);
+            }
+        });
+
+        cmdSustentacion.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
+        cmdSustentacion.setText("Sustentacion");
+        cmdSustentacion.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmdSustentacionActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -96,7 +113,8 @@ public class FormPrincipal extends javax.swing.JFrame {
                 .addGap(118, 118, 118)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cmdSustentacion, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 100, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jButton3, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -107,9 +125,14 @@ public class FormPrincipal extends javax.swing.JFrame {
                 .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 218, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(329, 329, 329))
             .addGroup(layout.createSequentialGroup()
-                .addGap(207, 207, 207)
+                .addGap(217, 217, 217)
                 .addComponent(cmdInventario, javax.swing.GroupLayout.PREFERRED_SIZE, 417, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(layout.createSequentialGroup()
+                    .addGap(217, 217, 217)
+                    .addComponent(cmdListarCurso, javax.swing.GroupLayout.PREFERRED_SIZE, 417, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addContainerGap(252, Short.MAX_VALUE)))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -129,10 +152,17 @@ public class FormPrincipal extends javax.swing.JFrame {
                         .addGap(55, 55, 55)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jButton5)
-                            .addComponent(jButton6))))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 117, Short.MAX_VALUE)
-                .addComponent(cmdInventario, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(29, 29, 29))
+                            .addComponent(jButton6))
+                        .addGap(55, 55, 55)
+                        .addComponent(cmdSustentacion)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 68, Short.MAX_VALUE)
+                .addComponent(cmdInventario)
+                .addGap(54, 54, 54))
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                    .addContainerGap(434, Short.MAX_VALUE)
+                    .addComponent(cmdListarCurso)
+                    .addGap(19, 19, 19)))
         );
 
         pack();
@@ -147,6 +177,8 @@ public class FormPrincipal extends javax.swing.JFrame {
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
         // TODO add your handling code here:
+        FormCrearParticipante myNewParticipante = new FormCrearParticipante(this);
+        myNewParticipante.setVisible(true);
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
@@ -168,11 +200,32 @@ public class FormPrincipal extends javax.swing.JFrame {
     private void cmdInventarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmdInventarioActionPerformed
 
         String t = this.myFabLab.listarRecursos();
+        if(t.isEmpty()){
+            Ventana.imp("No hay inventario", "Sistema");
+            return;
+        }
         Ventana.imp(t, "Sistema");
 
 
         // TODO add your handling code here:
     }//GEN-LAST:event_cmdInventarioActionPerformed
+
+    private void cmdListarCursoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmdListarCursoActionPerformed
+        // TODO add your handling code here:
+        
+        String cad = this.myFabLab.listarCurso();
+        if(cad.isEmpty()){
+            Ventana.imp("No hay cursos", "Sistema");
+            return;
+        }
+        Ventana.imp(cad, "Sistema");
+    }//GEN-LAST:event_cmdListarCursoActionPerformed
+
+    private void cmdSustentacionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmdSustentacionActionPerformed
+        // TODO add your handling code here:
+        FormSustentacion1 myNewCurso = new FormSustentacion1(this);
+        myNewCurso.setVisible(true);
+    }//GEN-LAST:event_cmdSustentacionActionPerformed
 
     /**
      * @param args the command line arguments
@@ -212,6 +265,8 @@ public class FormPrincipal extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JToggleButton cmdInventario;
+    private javax.swing.JToggleButton cmdListarCurso;
+    private javax.swing.JButton cmdSustentacion;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
