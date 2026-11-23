@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package NEGOCIO;
+
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
@@ -13,7 +14,8 @@ import java.util.ArrayList;
  *
  * @author Asus
  */
-public class Curso implements Comparable<Curso>{
+public class Curso implements Comparable<Curso> {
+
     private String nombre;
     private String areaTecnologia;
     private LocalDate fechaInicio;
@@ -28,6 +30,7 @@ public class Curso implements Comparable<Curso>{
     private Persona myInstructor;
     private ArrayList<Participante> myParticipantes;
     private Laboratorio myLaboratorio;
+    private ArrayList<EntregaRecursos> myEntregas;
 
     public Curso(String nombre, String areaTecnologia, LocalDate fechaInicio, LocalDate fechaFin, LocalTime horarioInicio,
             LocalTime horarioFinal, int cupo, String poblacionObjetivo, String entidadSolicitante,
@@ -44,28 +47,29 @@ public class Curso implements Comparable<Curso>{
         this.entidadSolicitante = entidadSolicitante;
         this.codigo = codigo;
         this.myInstructor = myInstructor;
-        this.myParticipantes = null;
+        this.myParticipantes = new ArrayList<>();
         this.myLaboratorio = myLaboratorio;
+        this.myEntregas = new ArrayList<>();
     }
 
-    
-    
     @Override
-    public int compareTo(Curso otro){
-        return this.codigo.compareTo(((Curso)otro).getCodigo());
+    public int compareTo(Curso otro) {
+        return this.codigo.compareTo(((Curso) otro).getCodigo());
     }
-    
+
     @Override
-    public int hashCode(){
+    public int hashCode() {
         return this.codigo.hashCode();
     }
-    
-    
+
     @Override
-    public boolean equals(Object obj){
-        return this.codigo.equals(((Curso)obj).getCodigo());
+    public boolean equals(Object obj) {
+        return this.codigo.equals(((Curso) obj).getCodigo());
     }
-    
+
+    public void agregarEntrega(EntregaRecursos e) {
+        this.myEntregas.add(e);
+    }
 
     public Curso() {
     }
@@ -125,8 +129,6 @@ public class Curso implements Comparable<Curso>{
     public void setHorarioFinal(LocalTime horarioFinal) {
         this.horarioFinal = horarioFinal;
     }
-
-    
 
     public int getCupo() {
         return cupo;
@@ -188,6 +190,5 @@ public class Curso implements Comparable<Curso>{
     public String toString() {
         return "Curso{" + "nombre=" + nombre + ", areaTecnologia=" + areaTecnologia + ", fechaInicio=" + fechaInicio + ", fechaFin=" + fechaFin + ", horarioInicio=" + horarioInicio + ", horarioFinal=" + horarioFinal + ", cupo=" + cupo + ", estado=" + estado + ", poblacionObjetivo=" + poblacionObjetivo + ", entidadSolicitante=" + entidadSolicitante + ", codigo=" + codigo + ", myInstructor=" + myInstructor + ", myParticipantes=" + myParticipantes + '}';
     }
-    
-    
+
 }

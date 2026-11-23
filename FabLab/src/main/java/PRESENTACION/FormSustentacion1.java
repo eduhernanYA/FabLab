@@ -4,31 +4,31 @@
  */
 package PRESENTACION;
 
-import java.time.LocalDate;
-import java.time.LocalTime;
-
 /**
  *
- * @author estudiantes
+ * @author estudiante
  */
 public class FormSustentacion1 extends javax.swing.JFrame {
-
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormSustentacion1.class.getName());
+    
     private final FormPrincipal myFormPrincipal;
+    
+    
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormSustentacion1.class.getName());
 
     /**
      * Creates new form FormSustentacion1
+     * @param myP
      */
     public FormSustentacion1(FormPrincipal myP) {
         initComponents();
         this.myFormPrincipal = myP;
-        this.cmdEnviar.setEnabled(false);
     }
 
     public FormPrincipal getMyFormPrincipal() {
         return myFormPrincipal;
     }
 
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -38,119 +38,129 @@ public class FormSustentacion1 extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        cmbRecursosSustentacion = new javax.swing.JComboBox<>();
+        jPanel1 = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         txtArea = new javax.swing.JTextArea();
-        cmdVerificarSustentacion = new javax.swing.JButton();
-        cmdEnviar = new javax.swing.JButton();
+        cmbLaboratorio = new javax.swing.JComboBox<>();
+        jLabel2 = new javax.swing.JLabel();
+        jButton1 = new javax.swing.JButton();
+        jButton2 = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        cmbRecursosSustentacion.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "<NO SELECCIONADO>" }));
+        jLabel1.setFont(new java.awt.Font("Segoe UI Black", 0, 24)); // NOI18N
+        jLabel1.setText("Sustentacion 1");
 
-        txtArea.setEditable(false);
         txtArea.setColumns(20);
         txtArea.setRows(5);
         jScrollPane1.setViewportView(txtArea);
 
-        cmdVerificarSustentacion.setText("VERIFICAR");
-        cmdVerificarSustentacion.addActionListener(this::cmdVerificarSustentacionActionPerformed);
+        cmbLaboratorio.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "<NO SELECCIONADO>" }));
 
-        cmdEnviar.setText("ENVIAR");
-        cmdEnviar.setActionCommand("ENVIAR");
-        cmdEnviar.addActionListener(this::cmdEnviarActionPerformed);
+        jLabel2.setText("Laboratorio");
+
+        jButton1.setText("Verificar laboratorio");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
+
+        jButton2.setText("Mostrar recursos");
+        jButton2.addActionListener(this::jButton2ActionPerformed);
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(39, 39, 39)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel1)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(jLabel2)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(cmbLaboratorio, javax.swing.GroupLayout.PREFERRED_SIZE, 179, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jButton1))
+                    .addComponent(jButton2))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 20, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 453, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(23, 23, 23))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(30, 30, 30)
+                        .addComponent(jLabel1)
+                        .addGap(12, 12, 12)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel2)
+                            .addComponent(cmbLaboratorio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jButton1))
+                        .addGap(180, 180, 180)
+                        .addComponent(jButton2))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(21, 21, 21)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 565, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(26, Short.MAX_VALUE))
+        );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(42, 42, 42)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(cmbRecursosSustentacion, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(cmdVerificarSustentacion, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(cmdEnviar, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 175, Short.MAX_VALUE))
-                .addGap(18, 18, 18)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 693, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(56, Short.MAX_VALUE))
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(93, 93, 93)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 415, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(cmdVerificarSustentacion)
-                        .addGap(18, 18, 18)
-                        .addComponent(cmdEnviar)
-                        .addGap(16, 16, 16)
-                        .addComponent(cmbRecursosSustentacion, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(204, Short.MAX_VALUE))
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void cmdVerificarSustentacionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmdVerificarSustentacionActionPerformed
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         // TODO add your handling code here:
-        this.limpiarCmbRecursosSustentacion();
-        String cad = this.myFormPrincipal.getMyFabLab().listarTodosLaboratorios();
-        if (cad.isEmpty()) {
+        this.limpiarCmb();
+        
+        String cad = this.myFormPrincipal.getMyFabLab().listarLaboratoriosSinTiempo();
+        if(cad.isBlank()){
             Ventana.imp("No hay laboratorios", "Sistema");
             return;
         }
+        
         String[] x = cad.split("/");
-        for (String lab : x) {
-            this.cmbRecursosSustentacion.addItem(lab);
+        for(String numL: x){
+            this.cmbLaboratorio.addItem(numL);
         }
-        this.cmdEnviar.setEnabled(true);
+    }//GEN-LAST:event_jButton1ActionPerformed
 
-    }//GEN-LAST:event_cmdVerificarSustentacionActionPerformed
-
-    private void cmdEnviarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmdEnviarActionPerformed
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
         // TODO add your handling code here:
-        if (this.cmbRecursosSustentacion.getSelectedIndex() == 0) {
-            Ventana.imp("Debe tener un laboratorio escogido", "Sistema");
-            return;
+        String laboratorio = this.cmbLaboratorio.getSelectedItem().toString();
+        
+        if(this.cmbLaboratorio.getSelectedIndex()==0){
+            Ventana.imp("Porfavor escoja un laboratorio para ver sus objetos", "Sistema");
         }
-        String lab = this.cmbRecursosSustentacion.getSelectedItem().toString();
-        this.txtArea.setText(this.myFormPrincipal.getMyFabLab().listarRecursosLaboratorio(lab));
-    }//GEN-LAST:event_cmdEnviarActionPerformed
+        
+        String cad = this.myFormPrincipal.getMyFabLab().listarRecursos(laboratorio);
+        this.txtArea.setText(cad);
+        
+        
+    }//GEN-LAST:event_jButton2ActionPerformed
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-    }
-
-    private void limpiarCmbRecursosSustentacion() {
-        this.cmbRecursosSustentacion.removeAllItems();
-        this.cmbRecursosSustentacion.addItem("<NO SELECCIONADO>");
-    }
+   private void limpiarCmb(){
+       this.cmbLaboratorio.removeAllItems();
+       this.cmbLaboratorio.addItem("<NO SELECCIONADO>");
+   }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JComboBox<String> cmbRecursosSustentacion;
-    private javax.swing.JButton cmdEnviar;
-    private javax.swing.JButton cmdVerificarSustentacion;
+    private javax.swing.JComboBox<String> cmbLaboratorio;
+    private javax.swing.JButton jButton1;
+    private javax.swing.JButton jButton2;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTextArea txtArea;
     // End of variables declaration//GEN-END:variables

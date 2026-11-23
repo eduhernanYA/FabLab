@@ -18,15 +18,15 @@ public class Inscripcion {
     private String estado;
     private String certificacion;
 
-    public Inscripcion(String numeroInscripcion, String fecha, Persona myParticipante, Curso myCurso, double porcentajeAsistencia, double notaFinal, String estado, String certificacion) {
+    public Inscripcion(String numeroInscripcion, String fecha, Persona myParticipante, Curso myCurso){
         this.numeroInscripcion = numeroInscripcion;
         this.fecha = fecha;
         this.myParticipante = myParticipante;
         this.myCurso = myCurso;
-        this.porcentajeAsistencia = porcentajeAsistencia;
-        this.notaFinal = notaFinal;
-        this.estado = estado;
-        this.certificacion = certificacion;
+        this.porcentajeAsistencia = 0.0;
+        this.notaFinal = 0.0;
+        this.estado = "Inscrito";
+        this.certificacion = "Pendiente";
     }
 
     

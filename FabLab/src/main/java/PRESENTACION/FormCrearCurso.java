@@ -123,12 +123,10 @@ public class FormCrearCurso extends javax.swing.JFrame {
         cmbLaboratorio.addActionListener(this::cmbLaboratorioActionPerformed);
 
         cmbInstructor.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "<NO SELECCIONADO>" }));
-        cmbInstructor.addActionListener(this::cmbInstructorActionPerformed);
 
         txtCupoMax.addActionListener(this::txtCupoMaxActionPerformed);
 
         cmbPoblacionObj.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "<NO SELECCIONADO>" }));
-        cmbPoblacionObj.addActionListener(this::cmbPoblacionObjActionPerformed);
 
         cmdTerminar.setText("TERMINAR");
         cmdTerminar.addActionListener(this::cmdTerminarActionPerformed);
@@ -354,7 +352,7 @@ public class FormCrearCurso extends javax.swing.JFrame {
 
     private void cmdVerificarPoblacionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmdVerificarPoblacionActionPerformed
         // TODO add your handling code here:
-        this.limpiarCmbInstructor();
+        this.limpiarCmbPoblacion();
         if (!this.leerTiempos()) {
             return;
         }
@@ -421,21 +419,19 @@ public class FormCrearCurso extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_txtEntidadSolicitanteActionPerformed
 
-    private void cmbPoblacionObjActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbPoblacionObjActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_cmbPoblacionObjActionPerformed
-
-    private void cmbInstructorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbInstructorActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_cmbInstructorActionPerformed
-
     private void limpiarCmbLab() {
         this.cmbLaboratorio.removeAllItems();
         this.cmbLaboratorio.addItem("<NO SELECCIONADO>");
     }
 
     private void limpiarCmbInstructor() {
-
+        this.cmbInstructor.removeAllItems();
+        this.cmbInstructor.addItem("<NO SELECCIONADO>");
+    }
+    
+    private void limpiarCmbPoblacion(){
+        this.cmbPoblacionObj.removeAllItems();
+        this.cmbPoblacionObj.addItem("<NO SELECCIONADO>");
     }
 
     //Codigo para agarrar excepciones en como escriben las fechas

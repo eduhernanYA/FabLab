@@ -11,6 +11,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.time.format.ResolverStyle;
 
 
 /*
@@ -83,6 +84,8 @@ public class FabLab {
     private TreeSet<Curso> myCursos;
     private HashSet<Persona> myPersonas;
     private ArrayList<RecursoTecnologico> myInventario;
+    private ArrayList<Inscripcion> myInscripciones;
+    private int contadorInscripcion = 1;
 
     // private Inscripcion[] myInscripciones; 
     /*
@@ -99,6 +102,7 @@ public class FabLab {
         this.myCursos = new TreeSet<>();
         this.myInventario = new ArrayList<>();
         this.myPersonas = new HashSet<>();
+        this.myInscripciones = new ArrayList<>();
         this.iniciarRecursos();
 
     }
@@ -152,7 +156,7 @@ public class FabLab {
                 "3103333333", "UFPS", "Instructor", "FABLAB UFPS"));
     }
 
-    public String programarCurso(String codigo, String nombre, String area, String fechaInicio, String fechaFin,
+    /* public String programarCurso(String codigo, String nombre, String area, String fechaInicio, String fechaFin,
             String horaInicio, String horaFin, int cupo, String poblacion, String entidad, String idInstructor, String codLab) {
         if (this.buscarCurso(codigo) != null) {
             return "Ya existe un curso con ese codigo";
@@ -169,7 +173,8 @@ public class FabLab {
         return "Su curso ha sido registrado exitosamente";
 
     }
-
+        
+     */
     public Laboratorio buscarLaboratorio(String codigo) {
         if (this.myLaboratorio != null) {
             for (int i = 0; i < this.myLaboratorio.length; i++) {
@@ -199,7 +204,7 @@ public class FabLab {
         return null;
     }
 
-    public String validarLaboratorio(String codigo, String area, int cupo) {
+    /* public String validarLaboratorio(String codigo, String area, int cupo) {
         Laboratorio l = this.buscarLaboratorio(codigo);
 
         if (l == null) {
@@ -216,8 +221,8 @@ public class FabLab {
         }
         return "OK";
     }
-
-    /*
+     /*
+ /*
     private void asignarRecursosIniciales(){
         this.myLaboratorio[0].agregarRecursos(this.myInventario.get(0));
         this.myLaboratorio[0].agregarRecursos(this.myInventario.get(1));
@@ -236,37 +241,7 @@ public class FabLab {
         this.myLaboratorio[4].agregarRecursos(this.myInventario.get(14));
     }
      */
-    public String listarTodosLaboratorios() {
-        String cad = "";
-        for (Laboratorio l : this.myLaboratorio) {
-            cad += l.getCodigo() + " - " + l.getTipo() + "/";
-        }
-        return cad;
-    }
-
-    public String listarRecursosLaboratorio(String laboratorio) {
-        String codigo = laboratorio.split(" - ")[0];
-        Laboratorio lab = this.buscarLaboratorio(codigo);
-        String cad = "********** RECURSOS DEL LABORATORIO **********\n\n";
-        for (RecursoTecnologico r : lab.getMyRecursos()) {
-            cad += this.textoRecurso(r) + "\n";
-        }
-        cad += "\n********** RECURSOS DEL INVENTARIO FABLAB NO ASIGNADOS AL LABORATORIO **********\n\n";
-        for (RecursoTecnologico r : this.myInventario) {
-            if (!lab.getMyRecursos().contains(r)) {
-                cad += this.textoRecurso(r) + "\n";
-            }
-        }
-        return cad;
-    }
-
-    private String textoRecurso(RecursoTecnologico r) {
-        return "CODIGO: " + r.getIdentificacion() + "   NOMBRE RECURSO: " + r.getDescripcion()
-                + "   TIPO: " + r.getTipoRecurso() + "   CANTIDAD: " + r.getCantidad()
-                + "   PRECIO: " + (int) r.getValorUnitario();
-    }
-
-    public String listarRecursos() {
+ /*public String listarRecursos() {
         String cad = "";
         for (RecursoTecnologico r : this.myInventario) {
             //  cad += r.getIdentificacion()+"\n"+r.getDescripcion()+"\n"+r.getTipoRecurso()+"\n"+r.getCantidad()+"\n"+r.getValorUnitario()+"\n"+"-----------------------------"+"\n";
@@ -274,7 +249,7 @@ public class FabLab {
         }
         return cad;
     }
-
+     */
     public String listarLaboratorios(LocalTime horaInicio, LocalTime horaFinal, LocalDate fechaInicio, LocalDate fechaFinal) {
         String cad = "";
         for (Laboratorio l : this.myLaboratorio) {
@@ -347,7 +322,9 @@ public class FabLab {
     public String crearCurso(String codigo, String nombre, LocalDate fechaInicio, LocalDate fechaFinal, LocalTime horaInicio,
             LocalTime horaFinal, String laboratorio, String instructor, int capacidadMax, String entidadSolicitante, String poblacionObj) {
         String cad = "";
-
+        if (this.buscarCurso(codigo) != null) {
+            return "Ya existe un curso con ese codigo";
+        }
         String codigoLab = laboratorio.split(" - ")[0];
         String areaCurso = laboratorio.split(" - ")[1];
         Laboratorio myCLaboratorio = this.buscarLaboratorio(codigoLab);
@@ -374,6 +351,63 @@ public class FabLab {
 
         return cad;
     }
+
+    private boolean verificarCapacidadMaxima(int capacidadMax, Laboratorio myL) {
+        if (myL.getCapacidadMaxima() >= capacidadMax) {
+            return true;
+        }
+        return false;
+    }
+
+    public String listarCurso() {
+        String cad = "";
+        for (Curso c : this.myCursos) {
+            if (c != null) {
+                cad += c.toString() + "\n";
+
+            }
+        }
+        return cad;
+    }
+
+    public String listarLaboratoriosSinTiempo() {
+        String cad = "";
+        for (Laboratorio l : this.myLaboratorio) {
+            cad += l.getCodigo() + " - " + l.getTipo() + "/";
+        }
+        return cad;
+    }
+
+    public String listarRecursos(String laboratorio) {
+        String cad = "";
+        String codigoLaboratorio = laboratorio.split(" - ")[0];
+        String areaLab = laboratorio.split(" - ")[1];
+
+        Laboratorio myLab = this.buscarLaboratorio(codigoLaboratorio);
+
+        cad += "************************ RECURSOS DEL LABORATORIO " + codigoLaboratorio + " *****************************" + "\n";
+        String idRecurso = "";
+
+        for (RecursoTecnologico r : myLab.getMyRecursos()) {
+            cad += "Codigo: " + r.getIdentificacion() + " Nombre Recurso: " + r.getDescripcion() + " Tipo: " + r.getTipoRecurso() + " Cantidad: " + r.getCantidad() + " Precio: " + r.getValorUnitario() + "\n";
+            idRecurso += r.getIdentificacion() + "/";
+        }
+
+        cad += "*********************** RECURSOS DEL INVENTARIO FABLAB NO ASIGNADOS AL LABORATORIO ******************" + "\n";
+        String[] x = idRecurso.split("/");
+
+        for (Laboratorio l : myLaboratorio) {
+            if (!l.equals(myLab)) {
+                cad += l.listarRecursos(l.getMyRecursos());
+
+            }
+
+        }
+
+        return cad;
+    }
+    
+    //Requerimiento 3
     
     public String crearParticipante(boolean poseeEntidad, String tipo, String publica, String nombreEntidad, String identificacion,
            String nombre, String correo, String telefono, String vinculacion, String rol, String entidadProcedencia){
@@ -419,23 +453,166 @@ public class FabLab {
             this.myPersonas.add(nuevo);
         }
         return "Su participante ha sido creado exitosamente";
-        
     }
-
-    private boolean verificarCapacidadMaxima(int capacidadMax, Laboratorio myL) {
-        if (myL.getCapacidadMaxima() >= capacidadMax) {
-            return true;
+    
+    private boolean estaInscrito(String cedula, String codigoCurso){
+        for(Inscripcion i : this.myInscripciones){
+            if(i.getMyParticipante().getIdentificacion().equals(cedula) && i.getMyCurso().getCodigo().equals(codigoCurso)){
+                return true;
+            }
         }
         return false;
     }
-
-    public String listarCurso() {
+    
+    public String listarParticipantes(){
         String cad = "";
-        for (Curso c : this.myCursos) {
-            if (c != null) {
-                cad += c.toString() + "\n";
-
+        for(Persona p : this.myPersonas){
+            if(p instanceof Participante){
+                cad += p.getIdentificacion() + " - " + p.getNombre() + "/";
             }
+        }
+        return cad;
+    }
+    
+    private int contarInscritos(String codigoCurso){
+        int c = 0;
+        
+        for(Inscripcion i : myInscripciones){
+            if(i.getMyCurso().getCodigo().equals(codigoCurso)){
+                c++;
+            }
+        }
+        return c;
+    }
+    
+    public String listarCursosValidos(){
+        String cad = "";
+        for(Curso c : this.myCursos){
+            if(c.getEstado().equals("Programado") && this.contarInscritos(c.getCodigo()) < c.getCupo()){
+                cad += c.getCodigo() + " - " + c.getNombre() + "/";
+            }
+        }
+        return cad;
+    }
+    
+    public String crearInscripcion(String codigoCurso, String cedula, String fecha){
+        fecha = fecha.trim();
+        if(fecha.isBlank()){
+            return "Digite la fecha de inscripcion";
+        }
+        if(codigoCurso.equals("<NO SELECCIONADO>") || cedula.equals("<NO SELECCIONADO>") || codigoCurso.isBlank() || cedula.isBlank()){
+            return "Hacen falta datos por seleccionar";
+        }
+        
+        String codigo = codigoCurso.split(" - ")[0].trim();
+        String identificacion = cedula.split(" - ")[0].trim();
+        
+        LocalDate fechaInscripcion = null;
+        try{
+            fechaInscripcion = LocalDate.parse(fecha, fechaIns);
+        }
+        catch(DateTimeParseException e){
+            return "La fecha no es valida. Use el formato dd/MM/yyyy";
+        }
+        
+        Curso curso = this.buscarCurso(codigo);
+        Persona persona = this.buscarPersona(identificacion);
+        
+        if(curso == null){
+            return "El curso no existe";
+        }
+        if(persona == null){
+            return "El participante no existe";
+        }
+        if(fechaInscripcion.isAfter(curso.getFechaFin())){
+            return "La fecha de inscripcion supera la fecha de finalización del curso";
+        }
+        if(this.estaInscrito(identificacion, codigo)){
+            return "El participante ya esta inscrito en este curso";
+        }
+        if(this.contarInscritos(codigo) >= curso.getCupo()){
+            return "El curso ya no tiene cupos disponibles";
+        }
+        
+        Inscripcion nueva = new Inscripcion(String.valueOf(this.contadorInscripcion), fecha, persona, curso);
+        this.myInscripciones.add(nueva);
+        this.contadorInscripcion++;
+        
+        return "INSCRIPCION EXITOSA\nNumero " + nueva.getNumeroInscripcion()
+                + "\nCurso: " + curso.getNombre()
+                + "\nParticipante: " + persona.getNombre();
+        
+    }
+
+    public int getContadorInscripcion() {
+        return contadorInscripcion;
+    }
+    
+    private static final DateTimeFormatter fechaIns = DateTimeFormatter.ofPattern("dd/MM/uuuu").withResolverStyle(ResolverStyle.STRICT);
+    
+    
+    
+    
+    
+    //Requerimiento 4
+    public String iniciarCurso(String codigo, ArrayList<String> ids, ArrayList<Integer> cantidades) {
+        String cad = "";
+        Curso myCurso = this.buscarCurso(codigo);
+        Laboratorio lab = myCurso.getMyLaboratorio();
+
+        if (!lab.getEstado().equals("DISPONIBLE")) {
+            return "El laboratorio no esta disponible";
+        }
+
+        if (ids.isEmpty()) {
+            return "Debe solicitar almenos un recurso";
+        }
+
+        for (int i = 0; i < ids.size(); i++) {
+            RecursoTecnologico r = lab.buscarRecurso(ids.get(i));
+            if (!r.hayDisponible(cantidades.get(i))) {
+                return "No hay suficientes cantidades de " + r.getDescripcion() + " Disponible: " + r.getCantidadDisponible();
+            }
+
+        }
+
+        cad += "INICIO DE CURSO: " + myCurso.getCodigo() + " - " + myCurso.getNombre().toUpperCase() + "\n"
+                + "Instructor: " + myCurso.getMyInstructor().getNombre() + "\n\n"
+                + "RECURSOS ENTREGADOS\n";
+
+        for (int i = 0; i < ids.size(); i++) {
+            RecursoTecnologico r = lab.buscarRecurso(ids.get(i));
+            EntregaRecursos e = new EntregaRecursos(r, myCurso, cantidades.get(i));
+            r.entregar(cantidades.get(i));
+            myCurso.agregarEntrega(e);
+            cad += e.mensajeEntrega() + "\n";
+        }
+        myCurso.setEstado("EN FORMACION");
+        lab.setEstado("OCUPADO");
+
+        cad += "\nCurso: " + myCurso.getEstado() + "\n"
+                + "Laboratorio " + lab.getCodigo() + ": " + lab.getEstado();
+        return cad;
+    }
+
+    public String listarCursosDisponibles(){
+        String cad = "";
+        for (Curso c : myCursos) {
+            if (c.getEstado().equals("Programado")) {
+                cad += c.getCodigo() + " - " + c.getNombre() + "/";
+            }
+        }
+        return cad;
+    }
+
+    public String listarRecursosDelCurso(String codigoCurso) {
+        String cad = "";
+        Curso c = this.buscarCurso(codigoCurso);
+        if (c == null) {
+            return cad;
+        }
+        for (RecursoTecnologico r : c.getMyLaboratorio().getMyRecursos()) {
+            cad += r.getIdentificacion() + ";" + r.getDescripcion() + ";" + r.getCantidadDisponible() + "/";
         }
         return cad;
     }

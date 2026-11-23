@@ -12,7 +12,7 @@ import java.util.HashSet;
  * @author Asus
  */
 public class Laboratorio {
-    private ArrayList<RecursoTecnologico> myRecursos;
+    public ArrayList<RecursoTecnologico> myRecursos;
     private String codigo;
     private String tipo;
     private int capacidadMaxima;
@@ -26,8 +26,6 @@ public class Laboratorio {
         this.estado = estado;
     }
 
-    
-
     public ArrayList<RecursoTecnologico> getMyRecursos() {
         return myRecursos;
     }
@@ -36,7 +34,15 @@ public class Laboratorio {
         this.myRecursos = myRecursos;
     }
 
-    
+    public String listarRecursos(ArrayList<RecursoTecnologico> recurso){
+        String cad = "";
+        for(RecursoTecnologico r: recurso){
+        cad += "Codigo: "+r.getIdentificacion()+" Nombre Recurso: "+r.getDescripcion()+" Tipo: "+r.getTipoRecurso()+" Cantidad: "+r.getCantidad()+" Precio: "+r.getValorUnitario()+"\n";
+        }
+        
+        return cad;
+    }
+   
     
     public boolean agregarRecursos(RecursoTecnologico recurso){
         if(recurso == null){
@@ -55,6 +61,14 @@ public class Laboratorio {
         
     }
     
+    public RecursoTecnologico buscarRecurso(String id){
+    for(RecursoTecnologico r: myRecursos){
+        if(r.getIdentificacion().equals(id)){
+            return r;
+        }
+    }
+        return null;
+    }
     public String getCodigo() {
         return codigo;
     }

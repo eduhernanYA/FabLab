@@ -1,3 +1,4 @@
+PRESENTACION\FormIniciarCurso$1.class
 PRESENTACION\FormPrincipal.class
 PRESENTACION\FormPrincipal$5.class
 NEGOCIO\Curso.class
@@ -15,12 +16,16 @@ PRESENTACION\FormPrincipal$8.class
 PRESENTACION\FormSustentacion1.class
 PRESENTACION\Ventana.class
 PRESENTACION\FormCrearParticipante$2.class
+PRESENTACION\FormInscribirParticipante$2.class
+PRESENTACION\FormInscribirParticipante.class
 PRESENTACION\FormCrearCurso.class
+PRESENTACION\FormIniciarCurso.class
 PRESENTACION\FormPrincipal$6.class
 PRESENTACION\FormPrincipal$1.class
 PRESENTACION\FormCrearParticipante$3.class
 PRESENTACION\FormPrincipal$10.class
 PRESENTACION\FormPrincipal$9.class
+PRESENTACION\FormInscribirParticipante$1.class
 NEGOCIO\RecursoTecnologico.class
 PRESENTACION\FormPrincipal$4.class
 NEGOCIO\Inscripcion.class

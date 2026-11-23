@@ -9,12 +9,26 @@ package NEGOCIO;
  * @author Asus
  */
 public class EntregaRecursos {
+
     private int cantEntregada;
-    private int cantBuenEstado;
+    private int cantDisponible;
     private int cantDañada;
     private int cantPerdida;
     private RecursoTecnologico myRecurso;
     private Curso myCurso;
+
+    public EntregaRecursos(RecursoTecnologico myRecurso, Curso myCurso, int cantEntregada) {
+        this.myRecurso = myRecurso;
+        this.myCurso = myCurso;
+        this.cantEntregada = cantEntregada;
+        this.cantDañada = 0;
+        this.cantPerdida = 0;
+    }
+
+    //mensaje para la entrega
+    public String mensajeEntrega() {
+        return this.myRecurso.getDescripcion() + ": " + this.cantEntregada;
+    }
 
     public int getCantEntregada() {
         return cantEntregada;
@@ -24,12 +38,12 @@ public class EntregaRecursos {
         this.cantEntregada = cantEntregada;
     }
 
-    public int getCantBuenEstado() {
-        return cantBuenEstado;
+    public int getCantDisponible() {
+        return cantDisponible;
     }
 
-    public void setCantBuenEstado(int cantBuenEstado) {
-        this.cantBuenEstado = cantBuenEstado;
+    public void setCantDisponible(int cantDisponible) {
+        this.cantDisponible = cantDisponible;
     }
 
     public int getCantDañada() {
@@ -63,23 +77,10 @@ public class EntregaRecursos {
     public void setMyCurso(Curso myCurso) {
         this.myCurso = myCurso;
     }
-    
-    public EntregaRecursos(RecursoTecnologico myRecurso, Curso myCurso, int cantEntregada){
-        this.myRecurso = myRecurso;
-        this.myCurso = myCurso;
-        this.cantEntregada = cantEntregada;
-        
-        this.cantBuenEstado = 0;
-        this.cantDañada = 0;
-        this.cantPerdida = 0;
-    }
-    
+
     @Override
     public String toString() {
-    return "Recurso: " + this.myRecurso + "\n" +
-           "Cantidad entregada: " + this.cantEntregada + "\n" +
-           "Cantidad en buen estado: " + this.cantBuenEstado + "\n" +
-           "Cantidad dañada: " + this.cantDañada + "\n" +
-           "Cantidad perdida: " + this.cantPerdida;
-}
+        return "EntregaRecursos{" + "cantEntregada=" + cantEntregada + ", cantDisponible=" + cantDisponible + ", cantDa\u00f1ada=" + cantDañada + ", cantPerdida=" + cantPerdida + ", myRecurso=" + myRecurso + ", myCurso=" + myCurso + '}';
+    }
+
 }

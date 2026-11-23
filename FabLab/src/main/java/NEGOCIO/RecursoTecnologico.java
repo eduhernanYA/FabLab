@@ -14,6 +14,7 @@ public class RecursoTecnologico {
     private String tipoRecurso;
     private double valorUnitario;
     private int cantidad;
+    private int cantidadUso;
   
 
     public RecursoTecnologico(String identificacion, String descripcion, String tipoRecurso, double valorUnitario, int cantidad) {
@@ -22,10 +23,29 @@ public class RecursoTecnologico {
         this.tipoRecurso = tipoRecurso;
         this.valorUnitario = valorUnitario;
         this.cantidad = cantidad;
+        this.cantidadUso = 0;
     }
 
     
+    public int getCantidadUso() {
+        return cantidadUso;
+    }
+
+    public void setCantidadUso(int cantidadUso) {
+        this.cantidadUso = cantidadUso;
+    }
     
+    public int getCantidadDisponible(){
+        return cantidad - cantidadUso;
+    }
+    
+    public boolean hayDisponible(int c){
+    return c > 0 && c <= getCantidadDisponible();
+    }
+    
+    public void entregar(int c){
+        this.cantidadUso += c;
+    }
     
     public int getCantidad() {
         return cantidad;
