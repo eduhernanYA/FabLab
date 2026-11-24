@@ -24,4 +24,16 @@ public class Participante extends Persona {
         super(identificacion, nombre, correo, telefono, vinculacion, rol, entidadProcedencia);
         this.tipo = tipo;
     }
+
+    public String getTipo() {
+        return tipo;
+    }
+
+    public boolean isPublica() {
+        return publica;
+    }
+
+    public String getNombreEntidad() {
+        return nombreEntidad;
+    }
 }

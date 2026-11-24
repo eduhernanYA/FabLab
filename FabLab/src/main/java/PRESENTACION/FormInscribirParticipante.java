@@ -162,14 +162,22 @@ public class FormInscribirParticipante extends javax.swing.JFrame {
 
     private void cmdInscribirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmdInscribirActionPerformed
         // TODO add your handling code here:
+        if (this.cmbCurso.getSelectedIndex() <= 0) {
+            Ventana.imp("Debe seleccionar un curso", "Sistema");
+            return;
+        }
+        if (this.cmbParticipante.getSelectedIndex() <= 0) {
+            Ventana.imp("Debe seleccionar un participante", "Sistema");
+            return;
+        }
         String curso = this.cmbCurso.getSelectedItem().toString();
         String participante = this.cmbParticipante.getSelectedItem().toString();
-        String fecha = this.txtFecha.getText();
-        
+        String fecha = this.txtFecha.getText().trim();
+
         String mensaje = this.myFormPrincipal.getMyFabLab().crearInscripcion(curso, participante, fecha);
         Ventana.imp(mensaje, "Sistema");
-        
-        if(mensaje.startsWith("INSCRIPCION EXITOSA")){
+
+        if (mensaje.startsWith("INSCRIPCION EXITOSA")) {
             this.dispose();
         }
     }//GEN-LAST:event_cmdInscribirActionPerformed

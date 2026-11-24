@@ -315,13 +315,14 @@ public class FabLab {
 
     public String listarTipoPoblaciones() {
         String cad = "";
-        cad = "General / Vulnerable / Empresarial";
+        cad = "General/Vulnerable/Empresarial";
         return cad;
     }
 
     public String crearCurso(String codigo, String nombre, LocalDate fechaInicio, LocalDate fechaFinal, LocalTime horaInicio,
             LocalTime horaFinal, String laboratorio, String instructor, int capacidadMax, String entidadSolicitante, String poblacionObj) {
         String cad = "";
+        poblacionObj = poblacionObj.trim();
         if (this.buscarCurso(codigo) != null) {
             return "Ya existe un curso con ese codigo";
         }
@@ -495,53 +496,66 @@ public class FabLab {
         return cad;
     }
     
-    public String crearInscripcion(String codigoCurso, String cedula, String fecha){
-        fecha = fecha.trim();
-        if(fecha.isBlank()){
+    public String crearInscripcion(String codigoCurso, String cedula, String fecha) {
+        if (codigoCurso == null || cedula == null || codigoCurso.isBlank() || cedula.isBlank()
+                || codigoCurso.equals("<NO SELECCIONADO>") || cedula.equals("<NO SELECCIONADO>")) {
+            return "Debe seleccionar un curso y un participante";
+        }
+        if (fecha == null || fecha.isBlank()) {
             return "Digite la fecha de inscripcion";
         }
-        if(codigoCurso.equals("<NO SELECCIONADO>") || cedula.equals("<NO SELECCIONADO>") || codigoCurso.isBlank() || cedula.isBlank()){
-            return "Hacen falta datos por seleccionar";
+
+        LocalDate fechaInscripcion;
+        try {
+            fechaInscripcion = LocalDate.parse(fecha.trim(), fechaIns);
+        } catch (DateTimeParseException e) {
+            return "La fecha no es valida. Use el formato dd/mm/aaaa";
         }
-        
+
         String codigo = codigoCurso.split(" - ")[0].trim();
         String identificacion = cedula.split(" - ")[0].trim();
-        
-        LocalDate fechaInscripcion = null;
-        try{
-            fechaInscripcion = LocalDate.parse(fecha, fechaIns);
-        }
-        catch(DateTimeParseException e){
-            return "La fecha no es valida. Use el formato dd/MM/yyyy";
-        }
-        
+
         Curso curso = this.buscarCurso(codigo);
-        Persona persona = this.buscarPersona(identificacion);
-        
-        if(curso == null){
+        if (curso == null) {
             return "El curso no existe";
         }
-        if(persona == null){
+        Persona persona = this.buscarPersona(identificacion);
+        if (!(persona instanceof Participante)) {
             return "El participante no existe";
         }
-        if(fechaInscripcion.isAfter(curso.getFechaFin())){
-            return "La fecha de inscripcion supera la fecha de finalización del curso";
+        Participante participante = (Participante) persona;
+
+        if (!curso.getEstado().equals("Programado")) {
+            return "El curso ya no admite inscripciones (estado: " + curso.getEstado() + ")";
         }
-        if(this.estaInscrito(identificacion, codigo)){
+        // La poblacion del participante debe coincidir con la poblacion objetivo del curso
+        if (participante.getTipo() == null || curso.getPoblacionObjetivo() == null
+                || !participante.getTipo().trim().equalsIgnoreCase(curso.getPoblacionObjetivo().trim())) {
+            return "La poblacion del participante (" + participante.getTipo()
+                    + ") no coincide con la poblacion objetivo del curso (" + curso.getPoblacionObjetivo() + ")";
+        }
+        if (fechaInscripcion.isAfter(curso.getFechaInicio())) {
+            return "La fecha de inscripcion no puede ser posterior a la fecha de inicio del curso ("
+                    + curso.getFechaInicio().format(fechaIns) + ")";
+        }
+        if (this.estaInscrito(identificacion, codigo)) {
             return "El participante ya esta inscrito en este curso";
         }
-        if(this.contarInscritos(codigo) >= curso.getCupo()){
+        if (this.contarInscritos(codigo) >= curso.getCupo()) {
             return "El curso ya no tiene cupos disponibles";
         }
-        
-        Inscripcion nueva = new Inscripcion(String.valueOf(this.contadorInscripcion), fecha, persona, curso);
+
+        Inscripcion nueva = new Inscripcion(String.valueOf(this.contadorInscripcion),
+                fechaInscripcion.format(fechaIns), participante, curso);
         this.myInscripciones.add(nueva);
+        curso.getMyParticipantes().add(participante);
         this.contadorInscripcion++;
-        
+
         return "INSCRIPCION EXITOSA\nNumero " + nueva.getNumeroInscripcion()
                 + "\nCurso: " + curso.getNombre()
-                + "\nParticipante: " + persona.getNombre();
-        
+                + "\nParticipante: " + participante.getNombre()
+                + "\nPoblacion: " + participante.getTipo()
+                + "\nCupos restantes: " + (curso.getCupo() - this.contarInscritos(codigo));
     }
 
     public int getContadorInscripcion() {
