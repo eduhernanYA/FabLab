@@ -39,12 +39,13 @@
               <Group type="103" groupAlignment="1" attributes="0">
                   <Component id="jButton2" min="-2" pref="185" max="-2" attributes="0"/>
                   <Component id="jButton5" min="-2" pref="185" max="-2" attributes="0"/>
-                  <Component id="cmdSustentacion2" min="-2" pref="185" max="-2" attributes="0"/>
+                  <Component id="cmdCrearParticipante" min="-2" pref="185" max="-2" attributes="0"/>
               </Group>
               <EmptySpace pref="100" max="32767" attributes="0"/>
               <Group type="103" groupAlignment="0" attributes="0">
                   <Component id="cmbIniciarCurso" alignment="1" min="-2" pref="185" max="-2" attributes="0"/>
                   <Component id="jButton6" alignment="1" min="-2" pref="185" max="-2" attributes="0"/>
+                  <Component id="cmdSustentacion2" alignment="1" min="-2" pref="185" max="-2" attributes="0"/>
               </Group>
               <EmptySpace min="-2" pref="62" max="-2" attributes="0"/>
           </Group>
@@ -77,6 +78,7 @@
               <EmptySpace min="-2" pref="35" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="3" attributes="0">
                   <Component id="cmdSustentacion1" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="cmdCrearParticipante" alignment="3" min="-2" max="-2" attributes="0"/>
                   <Component id="cmdSustentacion2" alignment="3" min="-2" max="-2" attributes="0"/>
               </Group>
               <EmptySpace pref="165" max="32767" attributes="0"/>
@@ -186,12 +188,23 @@
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cmdSustentacion1ActionPerformed"/>
       </Events>
     </Component>
-    <Component class="javax.swing.JButton" name="cmdSustentacion2">
+    <Component class="javax.swing.JButton" name="cmdCrearParticipante">
       <Properties>
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
           <Font name="Arial" size="16" style="0"/>
         </Property>
         <Property name="text" type="java.lang.String" value="Crear Participante"/>
+      </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cmdCrearParticipanteActionPerformed"/>
+      </Events>
+    </Component>
+    <Component class="javax.swing.JButton" name="cmdSustentacion2">
+      <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Arial" size="16" style="0"/>
+        </Property>
+        <Property name="text" type="java.lang.String" value="Sustentacion 2"/>
       </Properties>
       <Events>
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cmdSustentacion2ActionPerformed"/>

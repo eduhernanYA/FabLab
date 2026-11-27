@@ -83,7 +83,7 @@ public class FabLab {
     private Laboratorio[] myLaboratorio;
     private TreeSet<Curso> myCursos;
     private HashSet<Persona> myPersonas;
-    private ArrayList<RecursoTecnologico> myInventario;
+    private ArrayList<Recurso> myInventario;
     private ArrayList<Inscripcion> myInscripciones;
     private int contadorInscripcion = 1;
 
@@ -115,11 +115,11 @@ public class FabLab {
 
     //RF1
     private void crearLaboratorios() {
-        ArrayList<RecursoTecnologico> recursosDrones = new ArrayList<>(this.myInventario.subList(0, 3));
-        ArrayList<RecursoTecnologico> recursosRealidad = new ArrayList<>(this.myInventario.subList(3, 5));
-        ArrayList<RecursoTecnologico> recursosImpresion = new ArrayList<>(this.myInventario.subList(5, 7));
-        ArrayList<RecursoTecnologico> recursosInternet = new ArrayList<>(this.myInventario.subList(7, 10));
-        ArrayList<RecursoTecnologico> recursosContenido = new ArrayList<>(this.myInventario.subList(10, 15));
+        ArrayList<Recurso> recursosDrones = new ArrayList<>(this.myInventario.subList(0, 3));
+        ArrayList<Recurso> recursosRealidad = new ArrayList<>(this.myInventario.subList(3, 5));
+        ArrayList<Recurso> recursosImpresion = new ArrayList<>(this.myInventario.subList(5, 7));
+        ArrayList<Recurso> recursosInternet = new ArrayList<>(this.myInventario.subList(7, 10));
+        ArrayList<Recurso> recursosContenido = new ArrayList<>(this.myInventario.subList(10, 15));
         this.myLaboratorio[0] = new Laboratorio(recursosDrones, "LO1", "Drones", "DISPONIBLE", 20);
         this.myLaboratorio[1] = new Laboratorio(recursosRealidad, "LO2", "Realidad aumentada", "DISPONIBLE", 18);
         this.myLaboratorio[2] = new Laboratorio(recursosImpresion, "LO3", "Impresion 3d", "DISPONIBLE", 15);
@@ -129,21 +129,21 @@ public class FabLab {
 
     private void recursosIniciales() {
 
-        this.myInventario.add(new RecursoTecnologico("DR-01", "Dron de formacion", "Equipo", 1500000, 6));
-        this.myInventario.add(new RecursoTecnologico("DR-02", "Control remoto", "Equipo", 450000, 6));
-        this.myInventario.add(new RecursoTecnologico("DR-03", "Bateria recargable", "Equipo", 350000, 12));
-        this.myInventario.add(new RecursoTecnologico("RA-01", "Visor de realidad aumentada", "Equipo", 1800000, 10));
-        this.myInventario.add(new RecursoTecnologico("RA-02", "Tablet de apoyo", "Equipo", 900000, 10));
-        this.myInventario.add(new RecursoTecnologico("I3-01", "Impresora 3D", "Equipo", 2800000, 6));
-        this.myInventario.add(new RecursoTecnologico("I3-02", "Filamento PLA", "Material", 90000, 20));
-        this.myInventario.add(new RecursoTecnologico("IO-01", "Kit arduino", "Equipo", 180000, 20));
-        this.myInventario.add(new RecursoTecnologico("IO-02", "Kit de sensores", "Equipo", 120000, 20));
-        this.myInventario.add(new RecursoTecnologico("IO-03", "Protoboard", "Equipo", 30000, 20));
-        this.myInventario.add(new RecursoTecnologico("CD-01", "Camara digital", "Equipo", 3200000, 6));
-        this.myInventario.add(new RecursoTecnologico("CD-02", "Microfono inalambrico", "Equipo", 650000, 8));
-        this.myInventario.add(new RecursoTecnologico("CD-03", "Kit de iluminacion LED", "Equipo", 750000, 8));
-        this.myInventario.add(new RecursoTecnologico("CD-04", "Tripode para camara", "Equipo", 280000, 6));
-        this.myInventario.add(new RecursoTecnologico("CD-05", "Tableta digitalizadora", "Equipo", 550000, 10));
+        this.myInventario.add(new Recurso("DR-01", "Dron de formacion", "Equipo", 1500000, 6));
+        this.myInventario.add(new Recurso("DR-02", "Control remoto", "Equipo", 450000, 6));
+        this.myInventario.add(new Recurso("DR-03", "Bateria recargable", "Equipo", 350000, 12));
+        this.myInventario.add(new Recurso("RA-01", "Visor de realidad aumentada", "Equipo", 1800000, 10));
+        this.myInventario.add(new Recurso("RA-02", "Tablet de apoyo", "Equipo", 900000, 10));
+        this.myInventario.add(new Recurso("I3-01", "Impresora 3D", "Equipo", 2800000, 6));
+        this.myInventario.add(new Recurso("I3-02", "Filamento PLA", "Material", 90000, 20));
+        this.myInventario.add(new Recurso("IO-01", "Kit arduino", "Equipo", 180000, 20));
+        this.myInventario.add(new Recurso("IO-02", "Kit de sensores", "Equipo", 120000, 20));
+        this.myInventario.add(new Recurso("IO-03", "Protoboard", "Equipo", 30000, 20));
+        this.myInventario.add(new Recurso("CD-01", "Camara digital", "Equipo", 3200000, 6));
+        this.myInventario.add(new Recurso("CD-02", "Microfono inalambrico", "Equipo", 650000, 8));
+        this.myInventario.add(new Recurso("CD-03", "Kit de iluminacion LED", "Equipo", 750000, 8));
+        this.myInventario.add(new Recurso("CD-04", "Tripode para camara", "Equipo", 280000, 6));
+        this.myInventario.add(new Recurso("CD-05", "Tableta digitalizadora", "Equipo", 550000, 10));
     }
 
     //METODO PARA INSTRUCTORES INICIALES
@@ -243,7 +243,7 @@ public class FabLab {
      */
  /*public String listarRecursos() {
         String cad = "";
-        for (RecursoTecnologico r : this.myInventario) {
+        for (Recurso r : this.myInventario) {
             //  cad += r.getIdentificacion()+"\n"+r.getDescripcion()+"\n"+r.getTipoRecurso()+"\n"+r.getCantidad()+"\n"+r.getValorUnitario()+"\n"+"-----------------------------"+"\n";
             cad += r.toString() + "\n" + "-------------------------------------------------" + "\n";
         }
@@ -389,7 +389,7 @@ public class FabLab {
         cad += "************************ RECURSOS DEL LABORATORIO " + codigoLaboratorio + " *****************************" + "\n";
         String idRecurso = "";
 
-        for (RecursoTecnologico r : myLab.getMyRecursos()) {
+        for (Recurso r : myLab.getMyRecursos()) {
             cad += "Codigo: " + r.getIdentificacion() + " Nombre Recurso: " + r.getDescripcion() + " Tipo: " + r.getTipoRecurso() + " Cantidad: " + r.getCantidad() + " Precio: " + r.getValorUnitario() + "\n";
             idRecurso += r.getIdentificacion() + "/";
         }
@@ -407,15 +407,14 @@ public class FabLab {
 
         return cad;
     }
-    
+
     //Requerimiento 3
-    
     public String crearParticipante(boolean poseeEntidad, String tipo, String publica, String nombreEntidad, String identificacion,
-           String nombre, String correo, String telefono, String vinculacion, String rol, String entidadProcedencia){
-        
+            String nombre, String correo, String telefono, String vinculacion, String rol, String entidadProcedencia) {
+
         boolean esPublica = publica.equals("Pública");
-        if(poseeEntidad){
-        nombreEntidad = nombreEntidad.trim();
+        if (poseeEntidad) {
+            nombreEntidad = nombreEntidad.trim();
         }
         identificacion = identificacion.trim();
         nombre = nombre.trim();
@@ -425,77 +424,76 @@ public class FabLab {
         rol = rol.trim();
         entidadProcedencia = entidadProcedencia.trim();
         tipo = tipo.trim();
-        
-        if(identificacion.isBlank() || nombre.isBlank() || correo.isBlank() || telefono.isBlank() || vinculacion.isBlank()
-                || rol.isBlank() || entidadProcedencia.isBlank()){
+
+        if (identificacion.isBlank() || nombre.isBlank() || correo.isBlank() || telefono.isBlank() || vinculacion.isBlank()
+                || rol.isBlank() || entidadProcedencia.isBlank()) {
             return "Hacen falta datos por rellenar";
         }
-        if(poseeEntidad){
-            if(nombreEntidad.isBlank() || !publica.equals("Pública") && !publica.equals("Privada")){
+        if (poseeEntidad) {
+            if (nombreEntidad.isBlank() || !publica.equals("Pública") && !publica.equals("Privada")) {
                 return "Debe llenar los datos de la entidad";
             }
         }
-        if(rol.equalsIgnoreCase("Instructor")){
+        if (rol.equalsIgnoreCase("Instructor")) {
             return "No puede registrarse con el rol instructor";
         }
-        if(!tipo.equals("General") && !tipo.equals("Vulnerable") && !tipo.equals("Empresarial")){
-               return "Debe seleccionar un tipo";
-           }
-        if(this.buscarPersona(identificacion) != null){
+        if (!tipo.equals("General") && !tipo.equals("Vulnerable") && !tipo.equals("Empresarial")) {
+            return "Debe seleccionar un tipo";
+        }
+        if (this.buscarPersona(identificacion) != null) {
             return "Esta cedula ya se encuentra asignada a otro participante";
         }
-        if(poseeEntidad){
+        if (poseeEntidad) {
             Participante nuevo = new Participante(tipo, esPublica, nombreEntidad, identificacion, nombre, correo, telefono, vinculacion,
                     rol, entidadProcedencia);
             this.myPersonas.add(nuevo);
-        }
-        else{
+        } else {
             Participante nuevo = new Participante(identificacion, nombre, correo, telefono, vinculacion, rol, tipo, entidadProcedencia);
             this.myPersonas.add(nuevo);
         }
         return "Su participante ha sido creado exitosamente";
     }
-    
-    private boolean estaInscrito(String cedula, String codigoCurso){
-        for(Inscripcion i : this.myInscripciones){
-            if(i.getMyParticipante().getIdentificacion().equals(cedula) && i.getMyCurso().getCodigo().equals(codigoCurso)){
+
+    private boolean estaInscrito(String cedula, String codigoCurso) {
+        for (Inscripcion i : this.myInscripciones) {
+            if (i.getMyParticipante().getIdentificacion().equals(cedula) && i.getMyCurso().getCodigo().equals(codigoCurso)) {
                 return true;
             }
         }
         return false;
     }
-    
-    public String listarParticipantes(){
+
+    public String listarParticipantes() {
         String cad = "";
-        for(Persona p : this.myPersonas){
-            if(p instanceof Participante){
+        for (Persona p : this.myPersonas) {
+            if (p instanceof Participante) {
                 cad += p.getIdentificacion() + " - " + p.getNombre() + "/";
             }
         }
         return cad;
     }
-    
-    private int contarInscritos(String codigoCurso){
+
+    private int contarInscritos(String codigoCurso) {
         int c = 0;
-        
-        for(Inscripcion i : myInscripciones){
-            if(i.getMyCurso().getCodigo().equals(codigoCurso)){
+
+        for (Inscripcion i : myInscripciones) {
+            if (i.getMyCurso().getCodigo().equals(codigoCurso)) {
                 c++;
             }
         }
         return c;
     }
-    
-    public String listarCursosValidos(){
+
+    public String listarCursosValidos() {
         String cad = "";
-        for(Curso c : this.myCursos){
-            if(c.getEstado().equals("Programado") && this.contarInscritos(c.getCodigo()) < c.getCupo()){
+        for (Curso c : this.myCursos) {
+            if (c.getEstado().equals("Programado") && this.contarInscritos(c.getCodigo()) < c.getCupo()) {
                 cad += c.getCodigo() + " - " + c.getNombre() + "/";
             }
         }
         return cad;
     }
-    
+
     public String crearInscripcion(String codigoCurso, String cedula, String fecha) {
         if (codigoCurso == null || cedula == null || codigoCurso.isBlank() || cedula.isBlank()
                 || codigoCurso.equals("<NO SELECCIONADO>") || cedula.equals("<NO SELECCIONADO>")) {
@@ -561,15 +559,11 @@ public class FabLab {
     public int getContadorInscripcion() {
         return contadorInscripcion;
     }
-    
+
     private static final DateTimeFormatter fechaIns = DateTimeFormatter.ofPattern("dd/MM/uuuu").withResolverStyle(ResolverStyle.STRICT);
-    
-    
-    
-    
-    
+
     //Requerimiento 4
-    public String iniciarCurso(String codigo, ArrayList<String> ids, ArrayList<Integer> cantidades) {
+    public String iniciarCurso(String codigo, ArrayList<String> ids, ArrayList<Integer> disponibles, ArrayList<Integer> cantidades) {
         String cad = "";
         Curso myCurso = this.buscarCurso(codigo);
         Laboratorio lab = myCurso.getMyLaboratorio();
@@ -583,7 +577,7 @@ public class FabLab {
         }
 
         for (int i = 0; i < ids.size(); i++) {
-            RecursoTecnologico r = lab.buscarRecurso(ids.get(i));
+            Recurso r = lab.buscarRecurso(ids.get(i));
             if (!r.hayDisponible(cantidades.get(i))) {
                 return "No hay suficientes cantidades de " + r.getDescripcion() + " Disponible: " + r.getCantidadDisponible();
             }
@@ -595,7 +589,7 @@ public class FabLab {
                 + "RECURSOS ENTREGADOS\n";
 
         for (int i = 0; i < ids.size(); i++) {
-            RecursoTecnologico r = lab.buscarRecurso(ids.get(i));
+            Recurso r = lab.buscarRecurso(ids.get(i));
             EntregaRecursos e = new EntregaRecursos(r, myCurso, cantidades.get(i));
             r.entregar(cantidades.get(i));
             myCurso.agregarEntrega(e);
@@ -609,7 +603,7 @@ public class FabLab {
         return cad;
     }
 
-    public String listarCursosDisponibles(){
+    public String listarCursosDisponibles() {
         String cad = "";
         for (Curso c : myCursos) {
             if (c.getEstado().equals("Programado")) {
@@ -625,10 +619,399 @@ public class FabLab {
         if (c == null) {
             return cad;
         }
-        for (RecursoTecnologico r : c.getMyLaboratorio().getMyRecursos()) {
+        for (Recurso r : c.getMyLaboratorio().getMyRecursos()) {
             cad += r.getIdentificacion() + ";" + r.getDescripcion() + ";" + r.getCantidadDisponible() + "/";
         }
         return cad;
     }
 
+    /*
+    *
+    *Sustentacion avance dos
+    *
+     */
+    public String listarRecursoYParticipante(String laboratorio) {
+        String cad = "";
+        String codigoLab = laboratorio.split(" - ")[0];
+        if (this.myCursos.isEmpty()) {
+            return "No hay cursos registrados";
+        }
+
+        Laboratorio myLab = this.buscarLaboratorio(codigoLab);
+
+        for (Curso c : myCursos) {
+            if (c.getMyLaboratorio().equals(myLab)) {
+                cad += "Codigo curso: " + c.getCodigo() + " Nombre: " + c.getNombre() + " Fecha: " + c.getFechaInicio().toString() + " al " + c.getFechaFin().toString() + "\n"
+                        + " Horario: " + c.getHorarioInicio() + " - " + c.getHorarioFinal() + " Instructor: " + c.getMyInstructor().getNombre() + " Cupo: " + c.getCupo() + " Estado: " + c.getEstado() + "\n";
+
+            }
+            cad += "************************ RECURSOS ASIGNADOS **********************************" + "\n";
+            if (!c.listarEntregas().isEmpty()) {
+                cad += c.listarEntregas() + "\n";
+            }
+
+            cad += "*********************************PARTICIPANTES*********************************" + "\n";
+
+            if (!c.listarParticipantes().isEmpty()) {
+                cad += c.listarParticipantes() + "\n";
+            }
+            cad += "********************************************************************************" + "\n";
+            cad += "\n";
+
+        }
+        return cad;
+    }
+
+    /*
+    *
+    *REQUERIMIENTO 5
+    *
+     */
+    public String listarCursosActivos() {
+        String cad = "";
+        if (!myCursos.isEmpty()) {
+            for (Curso c : myCursos) {
+                if (c.getEstado().equals("EN FORMACION") && !c.isConciliado()) {
+                    cad += c.getCodigo() + " - " + c.getNombre() + "/";
+                }
+            }
+        }
+        return cad;
+    }
+
+    public String listarEntregaCurso(String codigoCurso) {
+        String cad = "";
+        Curso myCurso = this.buscarCurso(codigoCurso);
+        if (myCurso == null) {
+            return cad;
+        }
+        for (EntregaRecursos e : myCurso.getMyEntregas()) {
+            cad += e.getMyRecurso().getIdentificacion() + ";" + e.getMyRecurso().getDescripcion()
+                    + ";" + e.getCantEntregada() + "/";
+        }
+        return cad;
+    }
+
+    public String cerrarCurso(String codigo, ArrayList<Integer> buenos,
+            ArrayList<Integer> danados, ArrayList<Integer> perdidos) {
+        Curso c = this.buscarCurso(codigo);
+
+        ArrayList<EntregaRecursos> entregas = c.getMyEntregas();
+
+        //Verificaciones 
+        if (!c.getEstado().equals("EN FORMACION")) {
+            return "El curso no esta en formacion (estado: " + c.getEstado() + ")";
+        }
+        if (c.isConciliado()) {
+            return "Los recursos de este curso ya fueron conciliados";
+        }
+
+        for (int i = 0; i < entregas.size(); i++) {
+            EntregaRecursos e = entregas.get(i);
+            if (buenos.get(i) < 0 || danados.get(i) < 0 || perdidos.get(i) < 0) {
+                return "Hay cantidades negativas en " + e.getMyRecurso().getDescripcion();
+            }
+            if (buenos.get(i) + danados.get(i) + perdidos.get(i) != e.getCantEntregada()) {
+                return "La conciliacion de " + e.getMyRecurso().getDescripcion()
+                        + " no cuadra: entregada " + e.getCantEntregada()
+                        + " pero reporta " + (buenos.get(i) + danados.get(i) + perdidos.get(i));
+            }
+        }
+
+        Laboratorio lab = c.getMyLaboratorio();
+        String cad = "CIERRE DEL CURSO " + c.getCodigo() + "\n"
+                + "Laboratorio: " + lab.getCodigo() + " - " + lab.getTipo().toUpperCase() + "\n";
+        double total = 0;
+
+        for (int i = 0; i < entregas.size(); i++) {
+            EntregaRecursos e = entregas.get(i);
+            Recurso r = e.getMyRecurso();
+            int b = buenos.get(i), d = danados.get(i), p = perdidos.get(i);
+
+            e.setCantDisponible(b);
+            e.setCantDañada(d);
+            e.setCantPerdida(p);
+            r.conciliar(e.getCantEntregada(), d, p);
+
+            cad += "\n" + r.getDescripcion() + "\n"
+                    + "Entregados: " + e.getCantEntregada() + " | Bien: " + b
+                    + " | Dañados: " + d + " | Perdidos: " + p + "\n";
+            if (d > 0) {
+                double costo = d * r.getValorUnitario() * FACTOR_REPARACION;
+                total += costo;
+                cad += "Costo estimado daño: " + this.moneda(costo) + "\n";
+            }
+            if (p > 0) {
+                double valor = p * r.getValorUnitario();
+                total += valor;
+                cad += "Valor pérdida: " + this.moneda(valor) + "\n";
+            }
+        }
+
+        c.setConciliado(true);
+        lab.setEstado("DISPONIBLE");
+
+        cad += "\nVALOR TOTAL AFECTACIÓN: " + this.moneda(total) + "\n"
+                + "Curso: " + c.getEstado() + "\n"
+                + "Laboratorio: " + lab.getEstado();
+        return cad;
+    }
+
+    //Metodo para que la plata quede en como se veria en una actual maquina, waos
+    private String moneda(double v) {
+        return "$" + String.format(new java.util.Locale("es", "CO"), "%,.0f", v);
+    }
+
+    //REQUERIMIENTO 6
+    public String listarCursosParaFinalizar() {
+        String cad = "";
+        for (Curso c : this.myCursos) {
+            if (c.getEstado().equals("EN FORMACION") && c.isConciliado()) {
+                cad += c.getCodigo() + " - " + c.getNombre() + "/";
+            }
+        }
+        return cad;
+    }
+
+    public String listarParticipantesCurso(String codigoCurso) {
+        String cad = "";
+        for (Inscripcion i : this.myInscripciones) {
+            if (i.getMyCurso().getCodigo().equals(codigoCurso) && i.getEstado().equals("Inscrito")) {
+                cad += i.getMyParticipante().getIdentificacion() + ";" + i.getMyParticipante().getNombre() + "/";
+            }
+        }
+        return cad;
+    }
+
+    private ArrayList<Inscripcion> inscripcionesPorProcesar(String codigo) {
+        ArrayList<Inscripcion> lista = new ArrayList<>();
+        for (Inscripcion i : this.myInscripciones) {
+            if (i.getMyCurso().getCodigo().equals(codigo) && i.getEstado().equals("Inscrito")) {
+                lista.add(i);
+            }
+        }
+        return lista;
+    }
+
+    public String finalizarCurso(String codigo, int totalClases,
+            ArrayList<Integer> asistidas, ArrayList<Double> notas) {
+
+        Curso c = this.buscarCurso(codigo);
+        if (c == null) {
+            return "El curso no existe";
+        }
+        if (!c.getEstado().equals("EN FORMACION")) {
+            return "El curso no esta en formacion (estado: " + c.getEstado() + ")";
+        }
+        if (!c.isConciliado()) {
+            return "Primero deben conciliarse los recursos del curso";
+        }
+        if (totalClases <= 0) {
+            return "El numero de clases debe ser mayor que 0";
+        }
+
+        ArrayList<Inscripcion> inscritas = this.inscripcionesPorProcesar(codigo);
+        if (inscritas.isEmpty()) {
+            return "El curso no tiene participantes inscritos por procesar";
+        }
+        if (asistidas.size() != inscritas.size() || notas.size() != inscritas.size()) {
+            return "Faltan datos de asistencia o nota";
+        }
+
+        for (int i = 0; i < inscritas.size(); i++) {
+            String nombre = inscritas.get(i).getMyParticipante().getNombre();
+            if (asistidas.get(i) < 0 || asistidas.get(i) > totalClases) {
+                return "Clases asistidas invalidas para " + nombre + " (debe estar entre 0 y " + totalClases + ")";
+            }
+            if (notas.get(i) < 0 || notas.get(i) > 5) {
+                return "Nota invalida para " + nombre + " (debe estar entre 0.0 y 5.0)";
+            }
+        }
+
+        int certificados = 0;
+        String detalle = "";
+        for (int i = 0; i < inscritas.size(); i++) {
+            Inscripcion ins = inscritas.get(i);
+            ins.setPorcentajeAsistencia(asistidas.get(i) * 100 / totalClases);
+            ins.setNotaFinal(notas.get(i));
+            ins.evaluarCertificacion();
+
+            if (ins.getCertificacion().equals("CERTIFICADO")) {
+                certificados++;
+            }
+            detalle += ins.getMyParticipante().getNombre()
+                    + " | Asistencia: " + ins.getPorcentajeAsistencia() + "%"
+                    + " | Nota: " + String.format(java.util.Locale.US, "%.1f", ins.getNotaFinal())
+                    + " | " + ins.getCertificacion()
+                    + (ins.getMotivo().isEmpty() ? "" : " - " + ins.getMotivo()) + "\n";
+        }
+
+        int total = inscritas.size();
+        double porcentaje = certificados * 100.0 / total;
+        c.setEstado("FINALIZADO");
+
+        return "CURSO: " + c.getCodigo() + " - " + c.getNombre() + "\n"
+                + detalle
+                + "Inscritos: " + total + " | Certificados: " + certificados
+                + " | No certificados: " + (total - certificados) + "\n"
+                + "Porcentaje certificacion: " + String.format(java.util.Locale.US, "%.1f", porcentaje) + "%";
+    }
+
+    //REQUERIMIENTO 7
+    private static final double FACTOR_REPARACION = 0.30;
+
+    private double valorAfectacion(EntregaRecursos e) {
+        double v = e.getMyRecurso().getValorUnitario();
+        return e.getCantDañada() * v * FACTOR_REPARACION + e.getCantPerdida() * v;
+    }
+
+    private int sumarEntregas(Recurso r, boolean danadas) {
+        int total = 0;
+        for (Curso c : this.myCursos) {
+            for (EntregaRecursos e : c.getMyEntregas()) {
+                if (e.getMyRecurso().getIdentificacion().equals(r.getIdentificacion())) {
+                    total += danadas ? e.getCantDañada() : e.getCantPerdida();
+                }
+            }
+        }
+        return total;
+    }
+
+    public String listarTodosLosCursos() {
+        String cad = "";
+        for (Curso c : this.myCursos) {
+            cad += c.getCodigo() + " - " + c.getNombre() + "/";
+        }
+        return cad;
+    }
+
+    public String informeCurso(String seleccion) {
+        if (seleccion == null || seleccion.isBlank() || seleccion.equals("<NO SELECCIONADO>")) {
+            return "Debe seleccionar un curso";
+        }
+        Curso c = this.buscarCurso(seleccion.split(" - ")[0].trim());
+        if (c == null) {
+            return "El curso no existe";
+        }
+
+        int inscritos = this.contarInscritos(c.getCodigo());
+        int certificados = 0;
+        int noCertificados = 0;
+        for (Inscripcion i : this.myInscripciones) {
+            if (i.getMyCurso().getCodigo().equals(c.getCodigo())) {
+                if (i.getCertificacion().equals("CERTIFICADO")) {
+                    certificados++;
+                } else if (i.getCertificacion().equals("NO CERTIFICADO")) {
+                    noCertificados++;
+                }
+            }
+        }
+
+        String cad = "INFORME DE CURSO\n"
+                + "Codigo: " + c.getCodigo() + "\n"
+                + "Nombre: " + c.getNombre() + "\n"
+                + "Area: " + c.getAreaTecnologia() + "\n"
+                + "Estado: " + c.getEstado() + "\n"
+                + "Laboratorio: " + c.getMyLaboratorio().getCodigo() + " - " + c.getMyLaboratorio().getTipo() + "\n"
+                + "Instructor: " + c.getMyInstructor().getIdentificacion() + " - " + c.getMyInstructor().getNombre() + "\n"
+                + "Fechas: " + c.getFechaInicio() + " al " + c.getFechaFin() + "\n"
+                + "Horario: " + c.getHorarioInicio() + " - " + c.getHorarioFinal() + "\n"
+                + "Poblacion objetivo: " + c.getPoblacionObjetivo() + "\n"
+                + "Entidad solicitante: " + c.getEntidadSolicitante() + "\n"
+                + "Cupo: " + c.getCupo() + " | Inscritos: " + inscritos
+                + " | Cupos disponibles: " + (c.getCupo() - inscritos) + "\n";
+
+        if (c.getEstado().equalsIgnoreCase("FINALIZADO") && (certificados + noCertificados) > 0) {
+            double porcentaje = certificados * 100.0 / (certificados + noCertificados);
+            cad += "Certificados: " + certificados + " | No certificados: " + noCertificados + "\n"
+                    + "Porcentaje de certificacion: " + String.format(java.util.Locale.US, "%.1f", porcentaje) + "%";
+        } else {
+            cad += "Certificacion: pendiente (el curso aun no ha sido finalizado)";
+        }
+        return cad;
+    }
+
+    public String informeInventario(String seleccion) {
+        if (seleccion == null || seleccion.isBlank() || seleccion.equals("<NO SELECCIONADO>")) {
+            return "Debe seleccionar un laboratorio";
+        }
+        Laboratorio lab = this.buscarLaboratorio(seleccion.split(" - ")[0].trim());
+        if (lab == null) {
+            return "El laboratorio no existe";
+        }
+
+        String cad = "INVENTARIO - LABORATORIO " + lab.getTipo().toUpperCase() + " (" + lab.getCodigo() + ")\n";
+        int totalDanados = 0;
+        int totalPerdidos = 0;
+        double valor = 0;
+
+        for (Recurso r : lab.getMyRecursos()) {
+            int danados = this.sumarEntregas(r, true);
+            int perdidos = this.sumarEntregas(r, false);
+            int totalInicial = r.getCantidad() + perdidos;
+
+            cad += r.getIdentificacion() + " | " + r.getDescripcion()
+                    + " | Total: " + totalInicial
+                    + " | Disponible: " + r.getCantidadDisponible()
+                    + " | En uso: " + r.getCantidadUso()
+                    + " | Dañados: " + danados
+                    + " | Perdidos: " + perdidos + "\n";
+
+            totalDanados += danados;
+            totalPerdidos += perdidos;
+            valor += danados * r.getValorUnitario() * FACTOR_REPARACION + perdidos * r.getValorUnitario();
+        }
+
+        cad += "Total recursos dañados: " + totalDanados + "\n"
+                + "Total recursos perdidos: " + totalPerdidos + "\n"
+                + "Valor estimado afectaciones: " + this.moneda(valor);
+        return cad;
+    }
+
+    public String informeConsolidado() {
+        int programados = 0, enFormacion = 0, finalizados = 0, cancelados = 0;
+        java.util.TreeMap<String, Integer> porArea = new java.util.TreeMap<>();
+        double valor = 0;
+
+        for (Curso c : this.myCursos) {
+            String est = c.getEstado();
+            if (est.equalsIgnoreCase("Programado")) {
+                programados++;
+            } else if (est.equalsIgnoreCase("EN FORMACION")) {
+                enFormacion++;
+            } else if (est.equalsIgnoreCase("FINALIZADO")) {
+                finalizados++;
+                porArea.merge(c.getAreaTecnologia(), 1, Integer::sum);
+            } else if (est.equalsIgnoreCase("Cancelado")) {
+                cancelados++;
+            }
+            for (EntregaRecursos e : c.getMyEntregas()) {
+                valor += this.valorAfectacion(e);
+            }
+        }
+
+        int max = 0;
+        for (int n : porArea.values()) {
+            max = Math.max(max, n);
+        }
+        String areas = "";
+        for (java.util.Map.Entry<String, Integer> e : porArea.entrySet()) {
+            if (e.getValue() == max) {
+                areas += (areas.isEmpty() ? "" : ", ") + e.getKey();
+            }
+        }
+        if (areas.isEmpty()) {
+            areas = "Ninguna (aun no hay cursos finalizados)";
+        } else {
+            areas += " (" + max + " curso" + (max == 1 ? "" : "s") + " finalizado" + (max == 1 ? "" : "s") + ")";
+        }
+
+        return "CONSOLIDADO DEL FABLAB\n"
+                + "Cursos programados: " + programados + "\n"
+                + "Cursos en formacion: " + enFormacion + "\n"
+                + "Cursos finalizados: " + finalizados + "\n"
+                + "Cursos cancelados: " + cancelados + "\n"
+                + "Area con mas cursos realizados: " + areas + "\n"
+                + "Valor total de daños y pérdidas: " + this.moneda(valor);
+    }
 }

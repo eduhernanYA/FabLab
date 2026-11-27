@@ -12,13 +12,13 @@ import java.util.HashSet;
  * @author Asus
  */
 public class Laboratorio {
-    public ArrayList<RecursoTecnologico> myRecursos;
+    public ArrayList<Recurso> myRecursos;
     private String codigo;
     private String tipo;
     private int capacidadMaxima;
     private String estado;
 
-    public Laboratorio(ArrayList<RecursoTecnologico> myRecursos, String codigo, String tipo, String estado, int capacidadMaxima) {
+    public Laboratorio(ArrayList<Recurso> myRecursos, String codigo, String tipo, String estado, int capacidadMaxima) {
         this.myRecursos = myRecursos;
         this.codigo = codigo;
         this.tipo = tipo;
@@ -26,17 +26,17 @@ public class Laboratorio {
         this.estado = estado;
     }
 
-    public ArrayList<RecursoTecnologico> getMyRecursos() {
+    public ArrayList<Recurso> getMyRecursos() {
         return myRecursos;
     }
 
-    public void setMyRecursos(ArrayList<RecursoTecnologico> myRecursos) {
+    public void setMyRecursos(ArrayList<Recurso> myRecursos) {
         this.myRecursos = myRecursos;
     }
 
-    public String listarRecursos(ArrayList<RecursoTecnologico> recurso){
+    public String listarRecursos(ArrayList<Recurso> recurso){
         String cad = "";
-        for(RecursoTecnologico r: recurso){
+        for(Recurso r: recurso){
         cad += "Codigo: "+r.getIdentificacion()+" Nombre Recurso: "+r.getDescripcion()+" Tipo: "+r.getTipoRecurso()+" Cantidad: "+r.getCantidad()+" Precio: "+r.getValorUnitario()+"\n";
         }
         
@@ -44,12 +44,12 @@ public class Laboratorio {
     }
    
     
-    public boolean agregarRecursos(RecursoTecnologico recurso){
+    public boolean agregarRecursos(Recurso recurso){
         if(recurso == null){
             return false;
         }
         
-        for(RecursoTecnologico r : myRecursos){
+        for(Recurso r : myRecursos){
             if(r.getIdentificacion().equals(recurso.getIdentificacion())){
                 return false;
             }
@@ -61,8 +61,8 @@ public class Laboratorio {
         
     }
     
-    public RecursoTecnologico buscarRecurso(String id){
-    for(RecursoTecnologico r: myRecursos){
+    public Recurso buscarRecurso(String id){
+    for(Recurso r: myRecursos){
         if(r.getIdentificacion().equals(id)){
             return r;
         }

@@ -31,6 +31,7 @@ public class Curso implements Comparable<Curso> {
     private ArrayList<Participante> myParticipantes;
     private Laboratorio myLaboratorio;
     private ArrayList<EntregaRecursos> myEntregas;
+    private boolean conciliado;
 
     public Curso(String nombre, String areaTecnologia, LocalDate fechaInicio, LocalDate fechaFin, LocalTime horarioInicio,
             LocalTime horarioFinal, int cupo, String poblacionObjetivo, String entidadSolicitante,
@@ -50,6 +51,7 @@ public class Curso implements Comparable<Curso> {
         this.myParticipantes = new ArrayList<>();
         this.myLaboratorio = myLaboratorio;
         this.myEntregas = new ArrayList<>();
+        this.conciliado = false;
     }
 
     @Override
@@ -67,6 +69,33 @@ public class Curso implements Comparable<Curso> {
         return this.codigo.equals(((Curso) obj).getCodigo());
     }
 
+    public String listarParticipantes() {
+        String cad = "";
+        if(myParticipantes.isEmpty()){
+            return "No hay participantes asignados al curso";
+        }
+        for (Participante p : myParticipantes) {
+            if (!p.getRol().toLowerCase().equals("externo")) {
+                cad += "Cedula: " + p.getIdentificacion() + " Nombre: " + p.getNombre() + " Correo: " + p.getCorreo() + " Rol: " + p.getRol() + "\n";
+            }else{
+                cad += "Cedula: " + p.getIdentificacion() + " Nombre: " + p.getNombre() + " Correo: " + p.getCorreo() + " Rol: " + p.getRol() + " Nombre Entidad: "+p.getEntidadProcedencia()+"\n";
+            }
+        }
+        return cad;
+    }
+    
+    public String listarEntregas(){
+        if(myEntregas.isEmpty()){
+            return "No tiene entregas asignadas";
+        }
+        String cad = "";
+        for(EntregaRecursos e: myEntregas){
+            cad+= e.toString();
+        }
+        
+        return cad;
+    }
+
     public void agregarEntrega(EntregaRecursos e) {
         this.myEntregas.add(e);
     }
@@ -74,6 +103,14 @@ public class Curso implements Comparable<Curso> {
     public Curso() {
     }
 
+    public ArrayList<EntregaRecursos> getMyEntregas() {
+        return myEntregas;
+    }
+
+    public void setMyEntregas(ArrayList<EntregaRecursos> myEntregas) {
+        this.myEntregas = myEntregas;
+    }
+    
     public Laboratorio getMyLaboratorio() {
         return myLaboratorio;
     }
@@ -90,6 +127,14 @@ public class Curso implements Comparable<Curso> {
         this.nombre = nombre;
     }
 
+    public boolean isConciliado() {
+        return conciliado;
+    }
+
+    public void setConciliado(boolean conciliado) {
+        this.conciliado = conciliado;
+    }
+    
     public String getAreaTecnologia() {
         return areaTecnologia;
     }

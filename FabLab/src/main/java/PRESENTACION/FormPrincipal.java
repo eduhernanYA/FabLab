@@ -23,6 +23,7 @@ public class FormPrincipal extends javax.swing.JFrame {
         jButton6 = new javax.swing.JButton();
         cmdListarCurso = new javax.swing.JToggleButton();
         cmdSustentacion1 = new javax.swing.JButton();
+        cmdCrearParticipante = new javax.swing.JButton();
         cmdSustentacion2 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -94,8 +95,16 @@ public class FormPrincipal extends javax.swing.JFrame {
             }
         });
 
+        cmdCrearParticipante.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
+        cmdCrearParticipante.setText("Crear Participante");
+        cmdCrearParticipante.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cmdCrearParticipanteActionPerformed(evt);
+            }
+        });
+
         cmdSustentacion2.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
-        cmdSustentacion2.setText("Crear Participante");
+        cmdSustentacion2.setText("Sustentacion 2");
         cmdSustentacion2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 cmdSustentacion2ActionPerformed(evt);
@@ -120,11 +129,12 @@ public class FormPrincipal extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(cmdSustentacion2, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(cmdCrearParticipante, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 100, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(cmbIniciarCurso, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton6, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jButton6, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cmdSustentacion2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(62, 62, 62))
             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(layout.createSequentialGroup()
@@ -150,6 +160,7 @@ public class FormPrincipal extends javax.swing.JFrame {
                 .addGap(35, 35, 35)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(cmdSustentacion1)
+                    .addComponent(cmdCrearParticipante)
                     .addComponent(cmdSustentacion2))
                 .addContainerGap(165, Short.MAX_VALUE))
             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -183,14 +194,21 @@ public class FormPrincipal extends javax.swing.JFrame {
 
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
         // TODO add your handling code here:
+        FormCerrarCurso myNewForm = new FormCerrarCurso(this);
+        myNewForm.setVisible(true);
+        
     }//GEN-LAST:event_jButton4ActionPerformed
 
     private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
         // TODO add your handling code here:
+        FormFinalizarYCertificar myNewFinalizar = new FormFinalizarYCertificar(this);
+        myNewFinalizar.setVisible(true);
     }//GEN-LAST:event_jButton5ActionPerformed
 
     private void jButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6ActionPerformed
         // TODO add your handling code here:
+        FormConsultas myNewConsulta = new FormConsultas(this);
+        myNewConsulta.setVisible(true);
     }//GEN-LAST:event_jButton6ActionPerformed
 
     private void cmdListarCursoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmdListarCursoActionPerformed
@@ -209,10 +227,15 @@ public class FormPrincipal extends javax.swing.JFrame {
        myNewForm.setVisible(true);
     }//GEN-LAST:event_cmdSustentacion1ActionPerformed
 
-    private void cmdSustentacion2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmdSustentacion2ActionPerformed
+    private void cmdCrearParticipanteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmdCrearParticipanteActionPerformed
         // TODO add your handling code here:
         FormCrearParticipante myNewParticipante = new FormCrearParticipante(this);
         myNewParticipante.setVisible(true);
+    }//GEN-LAST:event_cmdCrearParticipanteActionPerformed
+
+    private void cmdSustentacion2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmdSustentacion2ActionPerformed
+        FormSustentacion2 myNewForm = new FormSustentacion2(this);
+        myNewForm.setVisible(true);
     }//GEN-LAST:event_cmdSustentacion2ActionPerformed
 
     /**
@@ -245,6 +268,7 @@ public class FormPrincipal extends javax.swing.JFrame {
 
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
+            @Override
             public void run() {
                 new FormPrincipal().setVisible(true);
             }
@@ -253,6 +277,7 @@ public class FormPrincipal extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton cmbIniciarCurso;
+    private javax.swing.JButton cmdCrearParticipante;
     private javax.swing.JToggleButton cmdListarCurso;
     private javax.swing.JButton cmdSustentacion1;
     private javax.swing.JButton cmdSustentacion2;

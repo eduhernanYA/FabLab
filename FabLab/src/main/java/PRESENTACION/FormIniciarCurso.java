@@ -60,10 +60,7 @@ public class FormIniciarCurso extends javax.swing.JFrame {
 
         tblTabla.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
+
             },
             new String [] {
                 "Codigo", "Recurso", "Disponible", "Cantidad solicitada"
@@ -196,6 +193,7 @@ public class FormIniciarCurso extends javax.swing.JFrame {
         String codigo = curso.split(" - ")[0];
         
         ArrayList<String> ids = new ArrayList<>();
+        ArrayList<Integer> disponibles = new ArrayList<>();
         ArrayList<Integer> cantidades = new ArrayList<>();
         
         for (int i = 0; i < this.modelo.getRowCount(); i++) {
@@ -215,11 +213,14 @@ public class FormIniciarCurso extends javax.swing.JFrame {
             if(cant>0){
                 ids.add(modelo.getValueAt(i, 0).toString());
                 cantidades.add(cant);
+                disponibles.add(Integer.parseInt(modelo.getValueAt(i, 2).toString().trim()));
             }
             
         }
         
-        String cad = this.myFormPrincipal.getMyFabLab().iniciarCurso(codigo, ids, cantidades);
+        
+        
+        String cad = this.myFormPrincipal.getMyFabLab().iniciarCurso(codigo, ids, disponibles, cantidades);
         Ventana.imp(cad, "Sistema");
         if(cad.startsWith("INICIO DE CURSO: ")){
             this.dispose();
